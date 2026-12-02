@@ -126,7 +126,7 @@
   .cover.cv-b .cv-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
-      linear-gradient(to right, rgba(250,245,234,0.94) 0%, rgba(250,245,234,0.82) 26%, rgba(250,245,234,0) 50%),
+      linear-gradient(to right, rgba(250,245,234,0.9) 0%, rgba(250,245,234,0.7) 24%, rgba(250,245,234,0) 46%),
       linear-gradient(to top, rgba(30,22,10,0.28) 0%, rgba(30,22,10,0) 22%);
   }
   .cover.cv-b .cv-copy {
@@ -135,6 +135,7 @@
     align-items: flex-start; text-align: left; color: #0a0a0a;
     padding-top: var(--safe-top);
   }
+  .cover.cv-b .cover-verse, .cover.cv-b .cover-mono { text-align: left; }
   .cover.cv-b .cover-verse { margin-bottom: clamp(28px, 6vh, 56px); }
   .cover.cv-b .cover-verse .quote {
     font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.6;
@@ -149,7 +150,7 @@
     font-size: clamp(58px, 7vw, 116px); color: #0a0a0a; margin: 18px 0 24px;
   }
   .cover.cv-b .cv-names .cv-line { display: block; }
-  .cover.cv-b .cv-amp { font-size: 0.55em; color: #9a7633; padding: 0 0.12em 0 0.02em; }
+  .cover.cv-b .cv-amp { font-size: 0.55em; color: #9a7633; margin-right: 0.14em; }
   .cover.cv-b .cv-date { color: #0a0a0a; padding-left: 0; }
   .cover.cv-b .cv-place { color: rgba(10, 10, 10, 0.66); }
   .cover.cv-b .cover-cue { margin-top: clamp(30px, 6vh, 52px); }
@@ -167,18 +168,16 @@
         linear-gradient(to top, rgba(30,22,10,0.3) 0%, rgba(30,22,10,0) 24%);
     }
     .cover.cv-b .cv-copy {
-      left: 0; right: 0; width: auto; bottom: auto; align-items: center; text-align: center;
-      padding: calc(40px + var(--safe-top)) 24px 0;
+      left: 0; right: 0; width: auto; align-items: center; justify-content: flex-start;
+      padding: calc(40px + var(--safe-top)) 24px calc(40px + env(safe-area-inset-bottom));
     }
+    .cover.cv-b .cover-verse, .cover.cv-b .cover-mono { text-align: center; }
     .cover.cv-b .cover-verse { margin-bottom: 22px; }
     .cover.cv-b .cover-verse .quote { font-size: 15px; }
     .cover.cv-b .cv-kicker { padding-left: 0.5em; }
     .cover.cv-b .cv-names { font-size: clamp(46px, 13.5vw, 68px); margin: 12px 0 16px; }
     .cover.cv-b .cv-date { padding-left: 0.38em; }
-    .cover.cv-b .cover-cue {
-      position: absolute; left: 0; right: 0; bottom: 40px; margin: 0;
-      display: flex; justify-content: center;
-    }
+    .cover.cv-b .cover-cue { margin-top: auto; }
   }
 </style>
 </head>
@@ -197,7 +196,7 @@
       </div>
       <div class="cover-mono">
         <div class="cv-kicker">The Wedding of</div>
-        <p class="cv-names"><span class="cv-line">Laura <span class="cv-amp">&amp;</span></span><span class="cv-line">William</span></p>
+        <p class="cv-names"><span class="cv-line">Laura</span><span class="cv-line"><span class="cv-amp">&amp;</span>William</span></p>
         <div class="cv-date">Saturday &middot; March 20th, 2027</div>
         <div class="cv-place">Wichita, Kansas</div>
       </div>
