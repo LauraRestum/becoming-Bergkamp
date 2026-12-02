@@ -112,42 +112,63 @@
     .cover.cv .cover-verse, .cover.cv .cover-mono, .cover.cv .cover-cue { opacity: 1 !important; transform: none !important; }
   }
 
-  /* ---- Direction C: open straight onto the welcome video ---- */
-  .cover.cv-c { background: transparent; }
-  .cover.cv-c .cv-veil {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 62% 78% at 50% 50%, rgba(14,11,7,0) 0%, rgba(14,11,7,0.16) 55%, rgba(14,11,7,0.6) 100%),
-      linear-gradient(to bottom, rgba(14,11,7,0.66) 0%, rgba(14,11,7,0) 24%, rgba(14,11,7,0) 64%, rgba(14,11,7,0.8) 100%);
-    animation: cvVeil 2600ms ease-out both;
+  /* ---- Direction C: the welcome video, split layout ---- */
+  .cover.cv-c { background: #0e0b07; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .cover.cv-c .cover-art {
+    position: relative; inset: auto; overflow: hidden;
+    background: #1a1610 url('/images/hero-mirror.png') center / cover no-repeat;
+    opacity: 0; animation: cvArtC 2200ms cubic-bezier(.2,.6,.2,1) 100ms forwards;
   }
-  @keyframes cvVeil { from { background-color: #1a1610; } to { background-color: rgba(26,22,16,0); } }
-  .cover.cv-c .cover-verse {
-    position: absolute; left: 24px; right: 24px; top: calc(clamp(34px, 6vh, 60px) + var(--safe-top));
-    text-align: center; color: #fff;
+  @keyframes cvArtC { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+  .cover.cv-c.opening .cover-art { transform: scale(1.04); opacity: 0; }
+  .cover.cv-c .cvc-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center center; pointer-events: none;
   }
+  .cover.cv-c .cv-panel {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; text-align: center; color: #fff;
+    padding: calc(clamp(48px, 9vh, 96px) + var(--safe-top)) clamp(32px, 5vw, 80px) clamp(48px, 9vh, 96px);
+  }
+  .cover.cv-c .cv-panel::before {
+    content: ""; position: absolute; inset: 22px; pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .cover.cv-c .cv-mono { font-family: var(--display); font-size: 30px; letter-spacing: 0.08em; color: #fff; line-height: 1; }
+  .cover.cv-c .cv-mono .cv-amp { font-size: 0.9em; margin: 0 0.14em; }
   .cover.cv-c .cover-verse .quote {
-    font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.5;
-    color: rgba(255, 255, 255, 0.92); margin-bottom: 8px;
+    font-family: var(--display); font-weight: 400; font-size: clamp(36px, 3.7vw, 62px); line-height: 1.12;
+    color: #fff; max-width: 11em; margin: 0 auto 24px;
   }
   .cover.cv-c .cover-verse .citation {
-    font-family: var(--sans); font-size: 10px; letter-spacing: 0.45em; padding-left: 0.45em;
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.45em; padding-left: 0.45em;
     text-transform: uppercase; color: #e0c07c;
   }
-  .cover.cv-c .cover-cue {
-    position: absolute; left: 0; right: 0; bottom: calc(clamp(36px, 7vh, 72px) + env(safe-area-inset-bottom));
-    display: flex; justify-content: center;
-  }
-  .cover.cv-c .cv-enter {
-    background: rgba(10, 10, 10, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.8);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  }
+  .cover.cv-c .cv-enter { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
   .cover.cv-c .cv-enter:hover, .cover.cv-c .cv-enter:focus-visible { background: #fff; color: #0a0a0a; border-color: #fff; }
-  /* The clip plays under the cover and keeps playing when it lifts. */
-  body.cover-open .hero-video { opacity: 1; animation: none; }
-  body.entered .hero-video { opacity: 1; animation: heroBreath 20s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) {
+    .cover.cv-c .cvc-video { display: none; }
+    .cover.cv-c .cover-art { opacity: 1 !important; animation: none; }
+  }
+
   @media (max-width: 760px) {
-    .cover.cv-c .cover-verse .quote { font-size: 15px; }
+    .cover.cv-c { display: block; }
+    .cover.cv-c .cover-art {
+      position: absolute; left: 0; right: 0; top: 19%; bottom: 16%;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+    }
+    .cover.cv-c .cv-panel {
+      position: absolute; inset: 0;
+      padding: calc(30px + var(--safe-top)) 24px calc(30px + env(safe-area-inset-bottom));
+    }
+    .cover.cv-c .cv-panel::before { inset: 12px; }
+    .cover.cv-c .cover-mono { display: none; }
+    .cover.cv-c .cover-verse .quote {
+      font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.45;
+      max-width: none; margin-bottom: 8px; color: rgba(255, 255, 255, 0.92);
+    }
+    .cover.cv-c .cover-verse .citation { font-size: 10px; }
   }
 </style>
 </head>
@@ -157,13 +178,21 @@
 
   <!-- COVER · preview C: the welcome video -->
   <div class="cover cv cv-c" id="cover">
-    <div class="cv-veil"></div>
-    <div class="cover-verse">
-      <p class="quote">I have found the one whom my soul loves.</p>
-      <p class="citation">Song of Solomon 3 &middot; 4</p>
+    <div class="cover-art">
+      <video class="cvc-video" autoplay muted loop playsinline preload="auto"
+             poster="/images/hero-mirror.png" aria-hidden="true" tabindex="-1">
+        <source src="/images/hero.mp4" type="video/mp4" />
+      </video>
     </div>
-    <div class="cover-cue">
-      <button type="button" class="cover-doors cv-enter" id="coverDoors">Enter</button>
+    <div class="cv-panel">
+      <div class="cover-mono"><div class="cv-mono">L<span class="cv-amp">&amp;</span>W</div></div>
+      <div class="cover-verse">
+        <p class="quote">I have found the one whom my soul loves.</p>
+        <p class="citation">Song of Solomon 3 &middot; 4</p>
+      </div>
+      <div class="cover-cue">
+        <button type="button" class="cover-doors cv-enter" id="coverDoors">Enter</button>
+      </div>
     </div>
   </div>
 
@@ -282,22 +311,6 @@
     <div class="credit">With all our love · 03 · 20 · 2027</div>
   </footer>
 
-<script>
-/* Preview only: start the welcome clip under the cover and keep it running
-   when the cover lifts, instead of restarting it. */
-(function () {
-  var v = document.getElementById('heroVideo');
-  if (!v || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
-  Object.defineProperty(v, 'currentTime', { configurable: true,
-    get: function () { return d.get.call(v); }, set: function () {} });
-  function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  go();
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.replay-cover')) setTimeout(go, 50);
-  });
-})();
-</script>
 <script src="/music.js"></script>
 
 <script src="/app.js"></script>
