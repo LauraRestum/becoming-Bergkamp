@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0a" />
+
+<title>Laura &amp; William · March 20th, 2027 · Wichita, Kansas</title>
+<meta name="description" content="The wedding of Laura Beth Restum and William Joseph Bergkamp. Saturday, the twentieth of March, two thousand twenty seven · Wichita, Kansas." />
+
+<link rel="canonical" href="https://becomingbergkamp.com/home" />
+<!-- Unlisted cover preview (A). Not linked anywhere; remove once a cover is picked. -->
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="/icons/icon-180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- PWA / installable web app -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Bergkamp Wedding" />
+<script src="/sw-register.js" defer></script>
+<script src="/pwa.js" defer></script>
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Laura &amp; William · March 20th, 2027" />
+<meta property="og:description" content="A wedding celebration in Wichita, Kansas." />
+<meta property="og:url" content="https://becomingbergkamp.com/home" />
+<meta property="og:image" content="https://becomingbergkamp.com/images/main-2.png" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Laura &amp; William · March 20th, 2027" />
+<meta name="twitter:description" content="A wedding celebration in Wichita, Kansas." />
+<meta name="twitter:image" content="https://becomingbergkamp.com/images/main-2.png" />
+
+
+
+<!-- Schema.org Event -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Laura Restum & William Bergkamp Wedding",
+  "startDate": "2027-03-20T16:00:00-05:00",
+  "endDate": "2027-03-20T22:30:00-05:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Central Community Church Chapel",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6100 W Maple Street",
+      "addressLocality": "Wichita",
+      "addressRegion": "KS",
+      "addressCountry": "US"
+    }
+  },
+  "organizer": [
+    { "@type": "Person", "name": "Laura Beth Restum" },
+    { "@type": "Person", "name": "William Joseph Bergkamp" }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  /* ---- Cover preview: shared resets over the old chapel-doors cover ---- */
+  .cover.cv .cover-doors {
+    position: static; left: auto; bottom: auto; transform: none;
+    width: auto; height: auto; border-radius: 0; z-index: auto;
+  }
+  .cover.cv .cover-doors::before, .cover.cv .cover-doors::after { content: none; }
+  .cover.cv .cover-mono, .cover.cv .cover-verse, .cover.cv .cover-cue {
+    position: static; left: auto; top: auto; bottom: auto; transform: none;
+    width: auto; max-width: none; padding: 0; white-space: normal;
+    text-shadow: none;
+  }
+  .cover.cv .cover-verse::after, .cover.cv .cover-art::after { content: none; }
+  .cover.cv .cover-verse .quote, .cover.cv .cover-verse .citation { text-shadow: none; }
+  @keyframes cvUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .cover.cv .cover-verse { animation: cvUp 1400ms ease-out 700ms both; }
+  .cover.cv .cover-mono  { animation: cvUp 1600ms ease-out 1000ms both; }
+  .cover.cv .cover-cue   { animation: cvUp 1200ms ease-out 1700ms both; }
+
+  .cover.cv .cv-kicker {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.5em;
+    text-transform: uppercase; padding-left: 0.5em;
+  }
+  .cover.cv .cv-names { font-family: var(--display); font-weight: 400; line-height: 0.95; }
+  .cover.cv .cv-amp { font-family: 'Hijrnotes', var(--serif); color: var(--gold-ring); line-height: 1; }
+  .cover.cv .cv-date {
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.38em;
+    text-transform: uppercase; padding-left: 0.38em;
+  }
+  .cover.cv .cv-place { font-family: var(--serif); font-style: italic; font-size: 18px; margin-top: 6px; }
+  .cover.cv .cv-enter {
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.42em;
+    text-transform: uppercase; padding: 18px 40px 18px calc(40px + 0.42em);
+    cursor: pointer; transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover.cv .cover-verse, .cover.cv .cover-mono, .cover.cv .cover-cue { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ---- Direction A: engagement photo, split layout ---- */
+  .cover.cv-a { background: #0a0a0a; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .cover.cv-a .cover-art {
+    position: relative; inset: auto;
+    background: url('/images/engagement/walk-lakeside.jpg') center 38% / cover no-repeat;
+    opacity: 0; animation: cvArtA 2200ms cubic-bezier(.2,.6,.2,1) 100ms forwards;
+  }
+  @keyframes cvArtA { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+  .cover.cv-a.opening .cover-art { transform: scale(1.04); opacity: 0; }
+  .cover.cv-a .cv-panel {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; text-align: center; color: #fff;
+    padding: calc(clamp(44px, 8vh, 88px) + var(--safe-top)) clamp(28px, 5vw, 72px) clamp(44px, 8vh, 88px);
+  }
+  .cover.cv-a .cv-panel::before {
+    content: ""; position: absolute; inset: 22px; pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .cover.cv-a .cover-verse .quote {
+    font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82); margin-bottom: 8px;
+  }
+  .cover.cv-a .cover-verse .citation {
+    font-family: var(--sans); font-size: 10px; letter-spacing: 0.45em; padding-left: 0.45em;
+    text-transform: uppercase; color: var(--gold-ring);
+  }
+  .cover.cv-a .cv-kicker { color: rgba(255, 255, 255, 0.7); }
+  .cover.cv-a .cv-names {
+    font-size: clamp(60px, 7.6vw, 124px); color: #fff;
+    display: flex; flex-direction: column; align-items: center; margin: 22px 0 26px;
+  }
+  .cover.cv-a .cv-amp { font-size: 0.5em; margin: 0.06em 0 0.04em; }
+  .cover.cv-a .cv-date { color: #fff; }
+  .cover.cv-a .cv-place { color: rgba(255, 255, 255, 0.7); }
+  .cover.cv-a .cv-enter { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
+  .cover.cv-a .cv-enter:hover, .cover.cv-a .cv-enter:focus-visible { background: #fff; color: #0a0a0a; border-color: #fff; }
+
+  @media (max-width: 760px) {
+    .cover.cv-a { display: block; }
+    .cover.cv-a .cover-art { position: absolute; inset: 0; background-position: center 30%; }
+    .cover.cv-a .cv-panel {
+      position: absolute; inset: 0; justify-content: flex-end; gap: 28px;
+      padding: calc(36px + var(--safe-top)) 24px 44px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0) 20%, rgba(10,10,10,0) 40%, rgba(10,10,10,0.78) 66%, #0a0a0a 100%);
+    }
+    .cover.cv-a .cv-panel::before { inset: 12px; }
+    .cover.cv-a .cover-verse { position: absolute; top: calc(34px + var(--safe-top)); left: 28px; right: 28px; }
+    .cover.cv-a .cover-verse .quote { font-size: 15px; }
+    .cover.cv-a .cv-names { font-size: clamp(50px, 15vw, 76px); margin: 14px 0 18px; }
+  }
+</style>
+</head>
+<body class="cover-open">
+
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- COVER · preview A: engagement photo, split -->
+  <div class="cover cv cv-a" id="cover">
+    <div class="cover-art" role="img" aria-label="Laura and William walking hand in hand by the water"></div>
+    <div class="cv-panel">
+      <div class="cover-verse">
+        <p class="quote">I have found the one whom my soul loves.</p>
+        <p class="citation">Song of Solomon 3 &middot; 4</p>
+      </div>
+      <div class="cover-mono">
+        <div class="cv-kicker">The Wedding of</div>
+        <p class="cv-names">Laura<span class="cv-amp">&amp;</span>William</p>
+        <div class="cv-date">Saturday &middot; March 20th, 2027</div>
+        <div class="cv-place">Wichita, Kansas</div>
+      </div>
+      <div class="cover-cue">
+        <button type="button" class="cover-doors cv-enter" id="coverDoors">Enter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="top" id="nav" aria-label="Primary">
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <a href="#top" class="mono" aria-label="Home">
+      <img class="home-emblem" src="/icons/home-emblem.png" alt="" width="36" height="36" />
+      LBR &middot; WJB
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="left">
+        <a href="/ceremony">The Day</a>
+        <a href="/travel">Travel</a>
+      </div>
+      <div class="right">
+        <a href="/wedding-party">Wedding Party</a>
+        <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" target="_blank" rel="noopener">Registry</a>
+        <a href="/rsvp">RSVP</a>
+      </div>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto"
+           poster="/images/hero-mirror.png" aria-hidden="true" tabindex="-1">
+      <source src="/images/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">A Wedding Celebration</div>
+      <h1 class="names">
+        Laura Beth
+        <span class="amp">&amp;</span>
+        William Joseph
+      </h1>
+      <div class="meta">
+        Twentieth of March &middot; Two Thousand Twenty Seven
+        <span class="place">Wichita, Kansas</span>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll ↓</div>
+  </div>
+
+  <!-- COUNTDOWN · native, small -->
+  <div class="countdown" id="countdown" aria-live="polite">
+    <div class="label">Until We Are Wed</div>
+    <div class="units" id="countdownUnits">
+      <div class="unit"><span class="num" id="cdDays">&ndash;</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="cdHours">&ndash;</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="cdMins">&ndash;</span><span class="lbl">Minutes</span></div>
+      <div class="unit"><span class="num" id="cdSecs">&ndash;</span><span class="lbl">Seconds</span></div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS · clear section cards, right up top -->
+  <section class="section-portals" aria-label="Quick links">
+    <div class="container">
+      <div class="kicker">Find Your Way</div>
+      <h2 class="display-h">Everything You Need</h2>
+      <div class="rule"><span class="line"></span><span class="ornament">✦</span><span class="line"></span></div>
+
+      <div class="portal-grid">
+        <a href="/ceremony" class="portal-card">
+          <div class="portal-numeral">Chapter I</div>
+          <h3>The Wedding Day</h3>
+          <p>Ceremony at four, reception to follow.</p>
+          <span class="portal-arrow">View &rarr;</span>
+        </a>
+
+        <a href="/travel" class="portal-card">
+          <div class="portal-numeral">Chapter II</div>
+          <h3>Travel</h3>
+          <p>Flights, getting around, and things to do.</p>
+          <span class="portal-arrow">View &rarr;</span>
+        </a>
+
+        <a href="/wedding-party" class="portal-card">
+          <div class="portal-numeral">Chapter III</div>
+          <h3>The Wedding Party</h3>
+          <p>The people standing closest.</p>
+          <span class="portal-arrow">View &rarr;</span>
+        </a>
+
+        <a href="/rsvp" class="portal-card">
+          <div class="portal-numeral">Chapter IV</div>
+          <h3>RSVP</h3>
+          <p>Kindly reply by the first of February.</p>
+          <span class="portal-arrow">View &rarr;</span>
+        </a>
+
+        <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" class="portal-card" target="_blank" rel="noopener">
+          <div class="portal-numeral">Chapter V</div>
+          <h3>Registry</h3>
+          <p>Your presence is the greatest gift. For those who have asked, our registry is with The Knot.</p>
+          <span class="portal-arrow">View &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">LBR &middot; WJB</span>
+    <span class="sub">Wichita &middot; Two Thousand Twenty Seven</span>
+    <div class="links">
+      <a href="/ceremony">The Day</a>
+      <a href="/travel">Travel</a>
+      <a href="/wedding-party">Wedding Party</a>
+      <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" target="_blank" rel="noopener">Registry</a>
+      <a href="/rsvp">RSVP</a>
+    </div>
+    <div class="credit">With all our love · 03 · 20 · 2027</div>
+  </footer>
+
+<script src="/music.js"></script>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
