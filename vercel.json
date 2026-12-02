@@ -103,6 +103,11 @@
       "permanent": true
     },
     {
+      "source": "/registry",
+      "destination": "https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205",
+      "permanent": false
+    },
+    {
       "source": "/honeymoon",
       "destination": "/home",
       "permanent": false
