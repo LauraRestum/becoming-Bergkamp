@@ -123,6 +123,8 @@
     font-size: clamp(56px, 5.6vw, 92px); line-height: 1.12;
     color: var(--inv-ivory);
   }
+  .lp-names .ln { display: block; }
+  .lp-names .ln + .ln { margin-top: -0.12em; }
   .lp-amp { font-size: 0.78em; padding: 0 0.04em; }
   .lp-date { font-family: var(--serif); font-size: 25px; font-weight: 500; margin-top: 14px; }
   .lp-place { font-family: var(--serif); font-style: italic; font-size: 19px; opacity: 0.72; margin-top: 2px; }
@@ -193,14 +195,14 @@
   }
   .ll-item {
     display: flex; flex-direction: column; align-items: center; gap: 10px;
-    padding: 38px 22px 34px;
+    padding: 38px 16px 34px;
     color: inherit; text-decoration: none;
     border-left: 1px solid var(--inv-line-light);
     transition: background 300ms ease;
   }
   .ll-item:first-child { border-left: 0; }
   .ll-item:hover, .ll-item:focus-visible { background: rgba(255, 255, 255, 0.55); }
-  .ll-name { font-family: var(--serif); font-size: 27px; font-weight: 500; line-height: 1.15; }
+  .ll-name { font-family: var(--serif); font-size: 25px; font-weight: 500; line-height: 1.15; white-space: nowrap; }
   .ll-note {
     font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.45;
     color: rgba(27, 24, 20, 0.72); flex: 1;
@@ -300,7 +302,7 @@
   <header class="landing" id="top">
     <div class="landing-panel">
       <div class="lp-inner">
-        <h1 class="lp-names" style="--i:0">Laura <span class="lp-amp">&amp;</span> William</h1>
+        <h1 class="lp-names" style="--i:0"><span class="ln">Laura</span> <span class="ln"><span class="lp-amp">&amp;</span> William</span></h1>
         <p class="lp-date" style="--i:1">Saturday, March 20th, 2027</p>
         <p class="lp-place" style="--i:2">Wichita, Kansas</p>
         <span class="lp-rule" style="--i:3" aria-hidden="true"></span>
