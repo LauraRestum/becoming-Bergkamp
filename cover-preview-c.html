@@ -170,6 +170,25 @@
     }
     .cover.cv-c .cover-verse .citation { font-size: 10px; }
   }
+
+  /* ---- Invitation fonts: Cormorant Garamond, Cormorant SC, Pinyon Script ---- */
+  @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond-Latin.woff2') format('woff2');
+    font-weight: 300 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond-Italic-Latin.woff2') format('woff2');
+    font-weight: 300 700; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Cormorant SC'; src: url('/fonts/CormorantSC-SemiBold-Latin.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Pinyon Script'; src: url('/fonts/PinyonScript-Latin.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap; }
+  :root {
+    --display: 'Cormorant Garamond', serif;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Cormorant SC', serif;
+    --wp-heading: 'Cormorant Garamond', serif;
+    --wp-body: 'Cormorant Garamond', serif;
+  }
+  body { font-weight: 500; }
+  .cover.cv .cv-amp { font-family: 'Pinyon Script', var(--serif); }
 </style>
 </head>
 <body class="cover-open">
