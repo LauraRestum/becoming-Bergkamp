@@ -399,6 +399,7 @@ function confirmGuest(r) {
     + whereLine
     + (r.dietary ? '<p style="margin:18px 0 0;">We have noted the dietary needs you shared and will pass them to the kitchen at Crestview.</p>' : '')
     + (r.songs.length ? '<p style="margin:18px 0 0;">Noted for the playlist: ' + esc(r.songs.join(' · ')) + '</p>' : '')
+    + '<p style="margin:18px 0 0;">Should you wish to find it, our registry is on <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" style="color:#b89149;">The Knot</a>.</p>'
     + '<p style="margin:22px 0 0;color:#666;font-size:14px;">Plans change? Reply again at <a href="' + SITE + '/rsvp" style="color:#b89149;">' + SITE.replace('https://', '') + '/rsvp</a> from this same email address and we will keep your latest. Replies close on the first of February.</p>'
     + '<p style="margin:22px 0 0;">With all our love,<br>Laura &amp; William</p>'
     + '<p style="margin:18px 0 0;color:#888;font-size:13px;">Saturday, the twentieth of March, two thousand twenty seven &nbsp;·&nbsp; Wichita, Kansas</p>'
