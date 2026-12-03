@@ -7,9 +7,7 @@
 <title>Phone width check</title>
 <style>
   body { margin: 0; background: #2b2b2b; color: #eee; font: 13px/1.4 system-ui, sans-serif; }
-  .bar { display: flex; gap: 8px; padding: 8px 10px; flex-wrap: wrap; align-items: center; }
-  .bar button, .bar select, .bar input { font: inherit; padding: 4px 8px; }
-  .row { display: flex; gap: 14px; padding: 0 10px; align-items: flex-start; }
+  .row { display: flex; gap: 14px; padding: 8px 10px 0; align-items: flex-start; }
   .dev { display: flex; flex-direction: column; gap: 4px; }
   .dev b { font-weight: 600; }
   iframe { border: 0; background: #fff; display: block; }
@@ -17,55 +15,28 @@
 </style>
 </head>
 <body>
-<div class="bar">
-  <select id="page" aria-label="Page">
-    <option>home</option><option>ceremony</option><option>travel</option>
-    <option>wedding-party</option><option>rsvp</option><option>404</option><option>coming-soon</option>
-  </select>
-  <button id="load">Load</button>
-  <button id="top">Top</button>
-  <input id="y" value="700" size="5" aria-label="Scroll to" />
-  <button id="scroll">Scroll</button>
-  <button id="end">End</button>
-  <button id="open">Open menu</button>
-  <button id="close">Close menu</button>
-  <button id="check">Check</button>
-</div>
 <div class="row" id="row"></div>
 <div id="report">Loading</div>
 <script>
+/* Unlisted helper for checking the preview at phone widths.
+   ?p=home              one page at 360, 375, 390 and 414 wide
+   ?pages=a,b,c&w=360   several pages side by side at one width
+   ?y=900&open=1        scroll each frame, then open its menu
+   ?auto=4000&step=640  keep scrolling every few seconds (for screenshots)
+   ?audit=1             every page at every width: top, then scrolled with the menu open */
 (function () {
   try { sessionStorage.setItem('bk_entered', '1'); } catch (e) {}
   var q = new URLSearchParams(location.search);
-  var widths = (q.get('w') || '360,375,390,414').split(',').map(Number);
+  var ALL = ['home', 'ceremony', 'travel', 'wedding-party', 'rsvp', '404', 'coming-soon'];
   var height = Number(q.get('h') || 760);
-  var pageSel = document.getElementById('page');
-  if (q.get('p')) pageSel.value = q.get('p');
   var row = document.getElementById('row');
   var report = document.getElementById('report');
   var frames = [];
 
-  function src() { return '/preview/' + pageSel.value; }
-  function build() {
-    row.innerHTML = ''; frames = [];
-    widths.forEach(function (w) {
-      var d = document.createElement('div'); d.className = 'dev';
-      var label = document.createElement('b'); label.textContent = w + ' wide';
-      var f = document.createElement('iframe');
-      f.width = w; f.height = height; f.title = 'Phone ' + w; f.src = src();
-      f.setAttribute('aria-hidden', 'true');
-      f.addEventListener('load', function () {
-        try { var st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; f.contentDocument.head.appendChild(st); } catch (e) {}
-        setTimeout(check, 1500); auto();
-      });
-      d.appendChild(label); d.appendChild(f); row.appendChild(d); frames.push(f);
-    });
-  }
-  function each(fn) { frames.forEach(function (f) { try { fn(f.contentWindow, f.contentDocument, f); } catch (e) {} }); }
   function name(el) {
     var s = el.tagName.toLowerCase();
     if (el.id) s += '#' + el.id;
-    if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).join('.');
+    if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
     return s;
   }
   function clipped(el, vw, win) {
@@ -78,65 +49,98 @@
     }
     return false;
   }
-  function check() {
-    var out = [];
-    each(function (win, doc, f) {
-      var vw = doc.documentElement.clientWidth, vh = win.innerHeight;
-      var nav = doc.getElementById('nav'), links = doc.getElementById('navLinks');
-      var open = nav && nav.classList.contains('menu-open');
-      var bad = [];
-      doc.querySelectorAll('body *').forEach(function (el) {
-        if (!open && links && links.contains(el)) return;
-        if (links && el === links) return;
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        var cs = win.getComputedStyle(el);
-        if (cs.visibility === 'hidden' || cs.display === 'none') return;
-        if ((r.right > vw + 1 || r.left < -1) && !clipped(el, vw, win)) bad.push(name(el) + ' [' + Math.round(r.left) + '..' + Math.round(r.right) + ']');
-      });
-      var line = f.width + ': y=' + Math.round(win.scrollY) + ' docW=' + doc.documentElement.scrollWidth + '/' + vw;
-      line += ' overflow=' + (bad.length ? bad.length + ' e.g. ' + bad.slice(0, 4).join(', ') : 'none');
-      if (nav) {
-        var nr = nav.getBoundingClientRect();
-        line += ' | bar h=' + Math.round(nr.height) + ' classes=' + nav.className;
-        if (links) {
-          var lr = links.getBoundingClientRect();
-          line += ' | drawer ' + Math.round(lr.left) + ',' + Math.round(lr.top) + ' ' + Math.round(lr.width) + 'x' + Math.round(lr.height) + (open ? (Math.round(lr.height) >= vh - 1 ? ' FULL' : ' SHORT of ' + vh) : '');
-        }
-      }
-      out.push(line);
+  function inspect(f) {
+    var win = f.contentWindow, doc = f.contentDocument;
+    var vw = doc.documentElement.clientWidth, vh = win.innerHeight;
+    var nav = doc.getElementById('nav'), links = doc.getElementById('navLinks');
+    var open = nav && nav.classList.contains('menu-open');
+    var bad = [];
+    doc.querySelectorAll('body *').forEach(function (el) {
+      if (links && (el === links || (!open && links.contains(el)))) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var cs = win.getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return;
+      if ((r.right > vw + 1 || r.left < -1) && !clipped(el, vw, win)) bad.push(name(el) + '[' + Math.round(r.left) + '..' + Math.round(r.right) + ']');
     });
-    report.textContent = pageSel.value + '\n' + out.join('\n');
+    var line = f.dataset.label + ' y=' + Math.round(win.scrollY) + ' overflow=' + (bad.length ? bad.length + ': ' + bad.slice(0, 3).join(' ') : 'none');
+    if (nav && links) {
+      var lr = links.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+      line += ' | bar ' + Math.round(nr.height) + (nav.classList.contains('scrolled') ? ' scrolled' : '') + (nav.classList.contains('light') ? ' light' : '');
+      if (open) line += ' | menu ' + Math.round(lr.width) + 'x' + Math.round(lr.height) + (Math.round(lr.height) >= vh - 1 && lr.right <= vw + 1 ? ' FULL' : ' BROKEN');
+    }
+    return line;
   }
-  function scrollAll(y) { each(function (win) { win.scrollTo({ top: y, behavior: 'instant' }); }); setTimeout(check, 700); }
-  // Optional sequence from the address: ?y=700&open=1 scrolls each frame, then opens its menu.
-  var autoY = q.get('y'), autoOpen = q.get('open') === '1', pending = 0;
-  function auto() {
-    if (autoY === null && !autoOpen) return;
-    if (++pending < frames.length) return;
+  function setup(list) {
+    row.innerHTML = ''; frames = [];
+    list.forEach(function (it) {
+      var d = document.createElement('div'); d.className = 'dev';
+      var label = document.createElement('b'); label.textContent = it.page + ' ' + it.w;
+      var f = document.createElement('iframe');
+      f.width = it.w; f.height = height; f.dataset.label = it.page + '@' + it.w;
+      d.appendChild(label); d.appendChild(f); row.appendChild(d); frames.push(f);
+    });
+  }
+  function loadAll(list, done) {
+    var left = frames.length;
+    frames.forEach(function (f, i) {
+      f.onload = function () {
+        try { var st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; f.contentDocument.head.appendChild(st); } catch (e) {}
+        if (--left === 0) setTimeout(done, 1800);
+      };
+      f.src = '/preview/' + list[i].page;
+    });
+  }
+  function each(fn) { frames.forEach(function (f) { try { fn(f.contentWindow, f.contentDocument, f); } catch (e) {} }); }
+  function scrollAll(y) { each(function (win) { win.scrollTo({ top: y, behavior: 'instant' }); }); }
+  function openAll() { each(function (win, doc) { var n = doc.getElementById('nav'), t = doc.getElementById('navToggle'); if (n && t && !n.classList.contains('menu-open')) t.click(); }); }
+  function closeAll() { each(function (win, doc) { var n = doc.getElementById('nav'), t = doc.getElementById('navToggle'); if (n && t && n.classList.contains('menu-open')) t.click(); }); }
+  function checkAll() { var out = []; each(function (w, d, f) { out.push(inspect(f)); }); return out; }
+
+  var widths = (q.get('w') || '360,375,390,414').split(',').map(Number);
+  if (q.get('audit') === '1') {
+    var lines = [], pi = 0;
+    var auditY = Number(q.get('y') || 900);
+    var step = function () {
+      if (pi >= ALL.length) { report.textContent = lines.join('\n') + '\nDONE'; return; }
+      var page = ALL[pi++];
+      var list = widths.map(function (w) { return { page: page, w: w }; });
+      setup(list);
+      loadAll(list, function () {
+        lines = lines.concat(checkAll());
+        scrollAll(auditY);
+        setTimeout(function () {
+          openAll();
+          setTimeout(function () {
+            lines = lines.concat(checkAll());
+            closeAll();
+            report.textContent = lines.join('\n') + '\n(working)';
+            step();
+          }, 900);
+        }, 700);
+      });
+    };
+    step();
+    return;
+  }
+  var list = q.get('pages')
+    ? q.get('pages').split(',').map(function (p) { return { page: p, w: widths[0] }; })
+    : widths.map(function (w) { return { page: q.get('p') || 'home', w: w }; });
+  setup(list);
+  loadAll(list, function () {
+    report.textContent = checkAll().join('\n');
+    var y = q.get('y');
+    if (y !== null) scrollAll(Number(y));
     setTimeout(function () {
-      if (autoY !== null) each(function (win) { win.scrollTo({ top: Number(autoY), behavior: 'instant' }); });
-      setTimeout(function () {
-        if (autoOpen) each(function (win, doc) { var t = doc.getElementById('navToggle'); if (t) t.click(); });
-        setTimeout(check, 900);
-      }, 700);
-    }, 1800);
-  }
-  document.getElementById('load').onclick = build;
-  pageSel.onchange = build;
-  document.getElementById('top').onclick = function () { scrollAll(0); };
-  document.getElementById('scroll').onclick = function () { scrollAll(Number(document.getElementById('y').value) || 0); };
-  document.getElementById('end').onclick = function () { scrollAll(1e7); };
-  document.getElementById('open').onclick = function () {
-    each(function (win, doc) { var n = doc.getElementById('nav'); var t = doc.getElementById('navToggle'); if (t && n && !n.classList.contains('menu-open')) t.click(); });
-    setTimeout(check, 800);
-  };
-  document.getElementById('close').onclick = function () {
-    each(function (win, doc) { var n = doc.getElementById('nav'); var t = doc.getElementById('navToggle'); if (t && n && n.classList.contains('menu-open')) t.click(); });
-    setTimeout(check, 800);
-  };
-  document.getElementById('check').onclick = check;
-  build();
+      if (q.get('open') === '1') openAll();
+      setTimeout(function () { report.textContent = checkAll().join('\n'); }, 900);
+    }, 700);
+    var auto = Number(q.get('auto') || 0), stepPx = Number(q.get('step') || 640);
+    if (auto) {
+      var cur = Number(y || 0);
+      setInterval(function () { cur += stepPx; scrollAll(cur); setTimeout(function () { report.textContent = checkAll().join('\n'); }, 500); }, auto);
+    }
+  });
 })();
 </script>
 </body>

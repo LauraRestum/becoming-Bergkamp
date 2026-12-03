@@ -2908,9 +2908,6 @@
   @media (max-width: 800px) {
     body.subpage nav.top { padding: calc(16px + var(--safe-top)) 24px 16px; }
     body.subpage nav.top.scrolled { padding: calc(12px + var(--safe-top)) 24px 12px; }
-    body.subpage nav.top.menu-open .left, body.subpage nav.top.menu-open .right {
-      background: rgba(10, 10, 10, 0.96);
-    }
   }
 
   /* ============================================
