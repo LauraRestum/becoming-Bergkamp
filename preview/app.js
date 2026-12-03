@@ -110,7 +110,7 @@
   // nav scroll behavior · switches to dark-on-light over any paper section
   var nav = document.getElementById('nav');
   var lightZones = Array.from(document.querySelectorAll(
-    '.light-section, .chapel-exterior, .countdown, .section-strip, .section-portals, .almanac, .landing-links'
+    '.light-section, .chapel-exterior:not(.reception-exterior), .countdown, .section-strip, .section-portals, .landing-links'
   ));
 
   function updateNav() {
