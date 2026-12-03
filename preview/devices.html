@@ -53,7 +53,11 @@
       var label = document.createElement('b'); label.textContent = w + ' wide';
       var f = document.createElement('iframe');
       f.width = w; f.height = height; f.title = 'Phone ' + w; f.src = src();
-      f.addEventListener('load', function () { setTimeout(check, 1500); });
+      f.setAttribute('aria-hidden', 'true');
+      f.addEventListener('load', function () {
+        try { var st = f.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'; f.contentDocument.head.appendChild(st); } catch (e) {}
+        setTimeout(check, 1500); auto();
+      });
       d.appendChild(label); d.appendChild(f); row.appendChild(d); frames.push(f);
     });
   }
@@ -105,6 +109,19 @@
     report.textContent = pageSel.value + '\n' + out.join('\n');
   }
   function scrollAll(y) { each(function (win) { win.scrollTo({ top: y, behavior: 'instant' }); }); setTimeout(check, 700); }
+  // Optional sequence from the address: ?y=700&open=1 scrolls each frame, then opens its menu.
+  var autoY = q.get('y'), autoOpen = q.get('open') === '1', pending = 0;
+  function auto() {
+    if (autoY === null && !autoOpen) return;
+    if (++pending < frames.length) return;
+    setTimeout(function () {
+      if (autoY !== null) each(function (win) { win.scrollTo({ top: Number(autoY), behavior: 'instant' }); });
+      setTimeout(function () {
+        if (autoOpen) each(function (win, doc) { var t = doc.getElementById('navToggle'); if (t) t.click(); });
+        setTimeout(check, 900);
+      }, 700);
+    }, 1800);
+  }
   document.getElementById('load').onclick = build;
   pageSel.onchange = build;
   document.getElementById('top').onclick = function () { scrollAll(0); };
