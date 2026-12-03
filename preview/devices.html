@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Phone width check</title>
+<style>
+  body { margin: 0; background: #2b2b2b; color: #eee; font: 13px/1.4 system-ui, sans-serif; }
+  .bar { display: flex; gap: 8px; padding: 8px 10px; flex-wrap: wrap; align-items: center; }
+  .bar button, .bar select, .bar input { font: inherit; padding: 4px 8px; }
+  .row { display: flex; gap: 14px; padding: 0 10px; align-items: flex-start; }
+  .dev { display: flex; flex-direction: column; gap: 4px; }
+  .dev b { font-weight: 600; }
+  iframe { border: 0; background: #fff; display: block; }
+  #report { white-space: pre-wrap; padding: 8px 10px; font: 12px/1.45 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <select id="page" aria-label="Page">
+    <option>home</option><option>ceremony</option><option>travel</option>
+    <option>wedding-party</option><option>rsvp</option><option>404</option><option>coming-soon</option>
+  </select>
+  <button id="load">Load</button>
+  <button id="top">Top</button>
+  <input id="y" value="700" size="5" aria-label="Scroll to" />
+  <button id="scroll">Scroll</button>
+  <button id="end">End</button>
+  <button id="open">Open menu</button>
+  <button id="close">Close menu</button>
+  <button id="check">Check</button>
+</div>
+<div class="row" id="row"></div>
+<div id="report">Loading</div>
+<script>
+(function () {
+  try { sessionStorage.setItem('bk_entered', '1'); } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  var widths = (q.get('w') || '360,375,390,414').split(',').map(Number);
+  var height = Number(q.get('h') || 760);
+  var pageSel = document.getElementById('page');
+  if (q.get('p')) pageSel.value = q.get('p');
+  var row = document.getElementById('row');
+  var report = document.getElementById('report');
+  var frames = [];
+
+  function src() { return '/preview/' + pageSel.value; }
+  function build() {
+    row.innerHTML = ''; frames = [];
+    widths.forEach(function (w) {
+      var d = document.createElement('div'); d.className = 'dev';
+      var label = document.createElement('b'); label.textContent = w + ' wide';
+      var f = document.createElement('iframe');
+      f.width = w; f.height = height; f.title = 'Phone ' + w; f.src = src();
+      f.addEventListener('load', function () { setTimeout(check, 1500); });
+      d.appendChild(label); d.appendChild(f); row.appendChild(d); frames.push(f);
+    });
+  }
+  function each(fn) { frames.forEach(function (f) { try { fn(f.contentWindow, f.contentDocument, f); } catch (e) {} }); }
+  function name(el) {
+    var s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).join('.');
+    return s;
+  }
+  function clipped(el, vw, win) {
+    for (var a = el.parentElement; a && a !== a.ownerDocument.body; a = a.parentElement) {
+      var cs = win.getComputedStyle(a);
+      if (/(hidden|clip)/.test(cs.overflowX) || /(hidden|clip)/.test(cs.overflow)) {
+        var r = a.getBoundingClientRect();
+        if (r.right <= vw + 1 && r.left >= -1) return true;
+      }
+    }
+    return false;
+  }
+  function check() {
+    var out = [];
+    each(function (win, doc, f) {
+      var vw = doc.documentElement.clientWidth, vh = win.innerHeight;
+      var nav = doc.getElementById('nav'), links = doc.getElementById('navLinks');
+      var open = nav && nav.classList.contains('menu-open');
+      var bad = [];
+      doc.querySelectorAll('body *').forEach(function (el) {
+        if (!open && links && links.contains(el)) return;
+        if (links && el === links) return;
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var cs = win.getComputedStyle(el);
+        if (cs.visibility === 'hidden' || cs.display === 'none') return;
+        if ((r.right > vw + 1 || r.left < -1) && !clipped(el, vw, win)) bad.push(name(el) + ' [' + Math.round(r.left) + '..' + Math.round(r.right) + ']');
+      });
+      var line = f.width + ': y=' + Math.round(win.scrollY) + ' docW=' + doc.documentElement.scrollWidth + '/' + vw;
+      line += ' overflow=' + (bad.length ? bad.length + ' e.g. ' + bad.slice(0, 4).join(', ') : 'none');
+      if (nav) {
+        var nr = nav.getBoundingClientRect();
+        line += ' | bar h=' + Math.round(nr.height) + ' classes=' + nav.className;
+        if (links) {
+          var lr = links.getBoundingClientRect();
+          line += ' | drawer ' + Math.round(lr.left) + ',' + Math.round(lr.top) + ' ' + Math.round(lr.width) + 'x' + Math.round(lr.height) + (open ? (Math.round(lr.height) >= vh - 1 ? ' FULL' : ' SHORT of ' + vh) : '');
+        }
+      }
+      out.push(line);
+    });
+    report.textContent = pageSel.value + '\n' + out.join('\n');
+  }
+  function scrollAll(y) { each(function (win) { win.scrollTo({ top: y, behavior: 'instant' }); }); setTimeout(check, 700); }
+  document.getElementById('load').onclick = build;
+  pageSel.onchange = build;
+  document.getElementById('top').onclick = function () { scrollAll(0); };
+  document.getElementById('scroll').onclick = function () { scrollAll(Number(document.getElementById('y').value) || 0); };
+  document.getElementById('end').onclick = function () { scrollAll(1e7); };
+  document.getElementById('open').onclick = function () {
+    each(function (win, doc) { var n = doc.getElementById('nav'); var t = doc.getElementById('navToggle'); if (t && n && !n.classList.contains('menu-open')) t.click(); });
+    setTimeout(check, 800);
+  };
+  document.getElementById('close').onclick = function () {
+    each(function (win, doc) { var n = doc.getElementById('nav'); var t = doc.getElementById('navToggle'); if (t && n && n.classList.contains('menu-open')) t.click(); });
+    setTimeout(check, 800);
+  };
+  document.getElementById('check').onclick = check;
+  build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Unlisted preview of the redesign. Not linked anywhere; removed when it goes live. -->
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0a" />
+
+<title>RSVP · Laura &amp; William · March 20th, 2027</title>
+<meta name="description" content="Kindly respond by the first of February, two thousand twenty seven." />
+
+<link rel="canonical" href="https://becomingbergkamp.com/rsvp" />
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="/icons/icon-180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- PWA / installable web app -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Bergkamp Wedding" />
+<script src="/preview/sw-register.js" defer></script>
+<script src="/preview/pwa.js" defer></script>
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="RSVP · Laura &amp; William" />
+<meta property="og:description" content="Kindly respond by the first of February, two thousand twenty seven." />
+<meta property="og:url" content="https://becomingbergkamp.com/rsvp" />
+<meta property="og:image" content="https://becomingbergkamp.com/images/main-2.png" />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RSVP · Laura &amp; William" />
+<meta name="twitter:description" content="Kindly respond by the first of February, two thousand twenty seven." />
+<meta name="twitter:image" content="https://becomingbergkamp.com/images/main-2.png" />
+
+
+<link rel="preload" as="image" href="/images/course-grass.jpg" />
+<link rel="stylesheet" href="/preview/styles.css" />
+<link rel="stylesheet" href="/rsvp.css" />
+</head>
+<body class="subpage">
+
+  <a class="skip-link" href="#rsvp">Skip to content</a>
+
+  <!-- NAV -->
+  <nav class="top" id="nav" aria-label="Primary">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <a href="/preview/home" class="mono" aria-label="Home">
+      <img class="home-emblem" src="/icons/home-emblem.png" alt="" width="36" height="36" />
+      LBR &middot; WJB
+    </a>
+    <div class="nav-links" id="navLinks">
+      <div class="left">
+        <a href="/preview/ceremony">The Day</a>
+        <a href="/preview/travel">Travel</a>
+      </div>
+      <div class="right">
+        <a href="/preview/wedding-party">Wedding Party</a>
+        <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" target="_blank" rel="noopener">Registry</a>
+        <a href="/preview/rsvp">RSVP</a>
+      </div>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+  </nav>
+
+  <main>
+
+  <section id="rsvp" class="ceremony-bleed rsvp-bleed">
+    <img class="art-bg" src="/images/course-grass.jpg" alt="" aria-hidden="true" decoding="async" />
+    <div class="overlay"></div>
+
+    <div class="hero-corners" aria-hidden="true">
+      <span class="hc tl">Laura<br/>Restum</span>
+      <span class="hc tr">William<br/>Bergkamp</span>
+      <span class="hc bl">Wichita<br/>Kansas</span>
+      <span class="hc br">Kindly reply by<br/>the first of February</span>
+      <span class="hc bc">03 &middot; 20 &middot; 2027</span>
+    </div>
+
+    <div class="content">
+      <div class="kicker">Chapter IV &middot; Saturday, March 20th, 2027</div>
+      <div class="hero-name">The Honor of a Reply</div>
+      <h1 class="display-h">RSVP</h1>
+      <p class="lede" id="rsvpIntro">Kindly respond by the first of February, two thousand twenty seven. One reply covers your household.</p>
+    </div>
+
+    <div class="content-bottom rsvp-wrap">
+      <div class="rsvp-panel">
+
+        <!-- Returning guest · shown only when this browser has already sent a reply -->
+        <div class="rsvp-returning" id="rsvpReturning" hidden>
+          <p>You replied on <span id="returningDate"></span>. Plans change? Edit below and send again; we keep your latest.</p>
+        </div>
+
+        <form id="rsvpReply" class="rsvp-form" novalidate autocomplete="on">
+
+          <!-- Honeypot · hidden from people, tempting to bots -->
+          <div class="rsvp-hp" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <!-- I · YOUR PARTY -->
+          <fieldset class="rsvp-block" id="guestsBlock">
+            <legend><span class="rsvp-numeral">I</span> Your Party</legend>
+            <p class="rsvp-help">Find your name and we will fill in everyone on your invitation. Then tell us which part of the day each of you will join.</p>
+
+            <!-- Find your invitation · searches the guest list as you type -->
+            <div class="rsvp-finder" id="finder" hidden>
+              <div class="rsvp-field finder-field">
+                <label for="finderInput">Find your invitation</label>
+                <input id="finderInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="finderList" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing your name" />
+                <ul class="finder-list" id="finderList" role="listbox" aria-label="Matching invitations" hidden></ul>
+              </div>
+              <p class="rsvp-help small finder-note" id="finderNote" aria-live="polite" hidden></p>
+            </div>
+            <div class="finder-chosen" id="finderChosen" hidden>
+              <p>Replying for <strong id="finderChosenLabel"></strong></p>
+              <button type="button" class="finder-again" id="finderAgain">Not you? Search again</button>
+            </div>
+
+            <div id="guestList" class="guest-list"></div>
+            <p class="rsvp-field-error" id="guestsError" hidden></p>
+            <button type="button" class="rsvp-add" id="addGuest">
+              <span class="rsvp-add-mark" aria-hidden="true">+</span> Add another guest
+            </button>
+          </fieldset>
+
+          <!-- II · THE PLAYLIST -->
+          <fieldset class="rsvp-block">
+            <legend><span class="rsvp-numeral">II</span> The Playlist</legend>
+            <p class="rsvp-help">A song that will get you to the floor. Optional, but warmly encouraged.</p>
+            <div id="songList" class="song-list"></div>
+            <button type="button" class="rsvp-add" id="addSong">
+              <span class="rsvp-add-mark" aria-hidden="true">+</span> Add another song
+            </button>
+          </fieldset>
+
+          <!-- III · WHERE TO REACH YOU -->
+          <fieldset class="rsvp-block">
+            <legend><span class="rsvp-numeral">III</span> Where to Reach You</legend>
+            <div class="rsvp-field">
+              <label for="rsvpEmail">Email</label>
+              <input id="rsvpEmail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-describedby="emailHelp emailError" />
+              <p class="rsvp-help small" id="emailHelp">Your confirmation will arrive here. If plans change, reply again from the same address and we will keep the latest.</p>
+              <p class="rsvp-field-error" id="emailError" hidden></p>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvpNote">A note for Laura &amp; William <span class="rsvp-optional">optional</span></label>
+              <textarea id="rsvpNote" name="note" rows="3" maxlength="600"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="rsvp-summary" id="liveSummary" aria-live="polite"></div>
+
+          <p class="rsvp-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="rsvp-submit" id="submitBtn">
+            <span class="rsvp-submit-label">Send our reply</span>
+            <span class="rsvp-submit-wait" aria-hidden="true">Sending&hellip;</span>
+          </button>
+        </form>
+
+        <!-- Confirmation · replaces the form on success -->
+        <div id="rsvpDone" class="rsvp-done" hidden tabindex="-1">
+          <p class="rsvp-done-kicker">Received with gratitude</p>
+          <h2 class="rsvp-done-title" id="doneTitle">Thank you</h2>
+          <p class="rsvp-done-sub">A confirmation is on its way to <span id="doneEmail"></span>.</p>
+          <ul class="rsvp-done-list" id="doneList"></ul>
+          <p class="rsvp-done-extra" id="doneExtra" hidden></p>
+          <p class="rsvp-done-sub">Looking for our registry? <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" target="_blank" rel="noopener">Find it on The Knot</a>.</p>
+          <button type="button" class="rsvp-add" id="editReply">Edit this reply</button>
+        </div>
+
+        <!-- Closed · shown after the first of February -->
+        <div id="rsvpClosed" class="rsvp-done" hidden>
+          <p class="rsvp-done-kicker">The book is closed</p>
+          <h2 class="rsvp-done-title">Replies closed on the first of February</h2>
+          <p class="rsvp-done-sub">If you still need to reach us, write to <a href="mailto:laurarestumm@gmail.com?subject=RSVP">laurarestumm@gmail.com</a> and we will take care of it personally.</p>
+        </div>
+
+        <p class="rsvp-foot">
+          Can’t find your name, or have a question about the weekend? Write to us at <a href="mailto:laurarestumm@gmail.com?subject=RSVP">laurarestumm@gmail.com</a> and we will take care of it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <span class="mono">LBR &middot; WJB</span>
+    <span class="sub">Wichita &middot; Two Thousand Twenty Seven</span>
+    <div class="links">
+      <a href="/preview/ceremony">The Day</a>
+      <a href="/preview/travel">Travel</a>
+      <a href="/preview/wedding-party">Wedding Party</a>
+      <a href="https://registry.theknot.com/laura-restum-william-bergkamp-march-2027-ks/24165205" target="_blank" rel="noopener">Registry</a>
+      <a href="/preview/rsvp">RSVP</a>
+    </div>
+    <div class="credit">With all our love &middot; 03 &middot; 20 &middot; 2027</div>
+  </footer>
+
+  <!-- Guest row · cloned by rsvp.js for each person in the party -->
+  <template id="guestRowTpl">
+    <div class="guest-row">
+      <div class="guest-head">
+        <span class="guest-index" aria-hidden="true"></span>
+        <div class="rsvp-field guest-name">
+          <label>Guest name</label>
+          <input type="text" name="guestName" autocomplete="off" autocapitalize="words" placeholder="First and last name" />
+        </div>
+        <button type="button" class="guest-remove" aria-label="Remove this guest">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="rsvp-pill-row guest-attend" role="radiogroup" aria-label="Which part of the day will this guest attend?">
+        <label class="rsvp-pill"><input type="radio" value="both" /><span>Ceremony &amp; Reception</span></label>
+        <label class="rsvp-pill"><input type="radio" value="ceremony" /><span>Ceremony only</span></label>
+        <label class="rsvp-pill"><input type="radio" value="reception" /><span>Reception only</span></label>
+        <label class="rsvp-pill decline"><input type="radio" value="none" /><span>Regretfully unable</span></label>
+      </div>
+      <div class="guest-checks">
+        <label class="rsvp-check guest-child">
+          <input type="checkbox" name="child" />
+          <span class="rsvp-check-box" aria-hidden="true"></span>
+          <span>Eight years old or under</span>
+        </label>
+        <label class="rsvp-check guest-diet-toggle">
+          <input type="checkbox" name="diet" />
+          <span class="rsvp-check-box" aria-hidden="true"></span>
+          <span>Dietary restriction</span>
+        </label>
+      </div>
+      <div class="guest-diet" hidden>
+        <div class="rsvp-pill-row diet-kind" role="radiogroup" aria-label="Is it an intolerance or an allergy?">
+          <label class="rsvp-pill"><input type="radio" value="intolerance" /><span>Intolerance</span></label>
+          <label class="rsvp-pill"><input type="radio" value="allergy" /><span>Allergy</span></label>
+        </div>
+        <div class="rsvp-field diet-detail">
+          <label>Please tell us what</label>
+          <input type="text" name="dietDetail" autocomplete="off" placeholder="Gluten, shellfish, tree nuts, dairy&hellip;" maxlength="120" />
+        </div>
+        <p class="rsvp-field-error diet-error" hidden></p>
+      </div>
+    </div>
+  </template>
+
+  <template id="songRowTpl">
+    <div class="song-row">
+      <div class="rsvp-field">
+        <label>Song and artist</label>
+        <input type="text" name="song" autocomplete="off" placeholder="Song and artist" maxlength="120" />
+      </div>
+      <button type="button" class="guest-remove song-remove" aria-label="Remove this song">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </template>
+
+  <script src="/music.js"></script>
+
+  <script src="/preview/app.js"></script>
+  <script src="/rsvp.js"></script>
+</body>
+</html>
