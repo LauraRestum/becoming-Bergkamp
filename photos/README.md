@@ -63,6 +63,6 @@ One column per sibling, each with a family photo and everyone named under it:
 
 | Who    | Family photo                                          |
 | ------ | ----------------------------------------------------- |
-| Erica  | `family/erica.jpg`                                     |
+| Erica  | `family/erica-and-john.jpg`                            |
 | David  | `family/restums.jpg`                                  |
 | James  | `family/bergkamps.jpg`                                |
