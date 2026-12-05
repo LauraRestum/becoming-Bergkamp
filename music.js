@@ -89,41 +89,61 @@
   }
 
   /* ---------------------------- toggle ---------------------------- */
-  var btn;
+  // A spinning record in the bottom left corner, with a big pause / play
+  // symbol on its gold label and a "Pause music" tag beside it, so every
+  // guest can see at a glance how to stop the music. The record spins
+  // while the music plays and stops when it is paused.
+  var btn, tag;
   function buildToggle() {
     var style = document.createElement('style');
     style.textContent =
-      '.bk-music{position:fixed;z-index:60;left:calc(16px + env(safe-area-inset-left));' +
-      'bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;' +
-      'display:flex;align-items:center;justify-content:center;cursor:pointer;' +
-      'background:linear-gradient(180deg,#f6f1e7,#efe7d8);color:#35472f;' +
-      'border:1px solid rgba(53,71,47,0.45);box-shadow:0 6px 16px rgba(53,71,47,0.30);' +
-      'opacity:0;transform:scale(0.9);pointer-events:none;' +
-      'transition:opacity 360ms ease,transform 360ms ease,background 200ms ease;}' +
-      '.bk-music.show{opacity:0.92;transform:scale(1);pointer-events:auto;}' +
-      '.bk-music:hover,.bk-music:focus-visible{opacity:1;background:#fff;}' +
-      '.bk-music svg{width:20px;height:20px;}' +
-      '.bk-music .off{display:none;}' +
-      '.bk-music.muted .on{display:none;}' +
-      '.bk-music.muted .off{display:block;}';
+      '.bk-music{position:fixed;z-index:60;left:calc(14px + env(safe-area-inset-left));' +
+      'bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:0;' +
+      'padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;' +
+      'opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 360ms ease,transform 360ms ease;}' +
+      '.bk-music.show{opacity:1;transform:none;pointer-events:auto;}' +
+      '.bk-disc{position:relative;flex:none;width:64px;height:64px;border-radius:50%;' +
+      'background:repeating-radial-gradient(circle at 50% 50%,#0a0a0a 0 2px,#1d1d1d 2px 3px);' +
+      'box-shadow:0 0 0 2px #b89149,0 8px 22px rgba(0,0,0,0.45);}' +
+      '.bk-disc::before{content:"";position:absolute;inset:0;border-radius:50%;' +
+      'background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,0.16) 60deg,transparent 80deg 220deg,rgba(255,255,255,0.12) 240deg,transparent 260deg);}' +
+      '.bk-spin{position:absolute;inset:0;border-radius:50%;animation:bk-spin 2.4s linear infinite;animation-play-state:paused;}' +
+      '.bk-spin::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:9px;margin-left:-1.5px;' +
+      'border-radius:2px;background:rgba(184,145,73,0.85);}' +
+      '.bk-music.playing .bk-spin{animation-play-state:running;}' +
+      '.bk-label{position:absolute;inset:17px;border-radius:50%;background:#b89149;color:#0a0a0a;' +
+      'display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.35);}' +
+      '.bk-label svg{width:16px;height:16px;}' +
+      '.bk-music .i-play{display:none;}' +
+      '.bk-music.paused .i-play{display:block;}' +
+      '.bk-music.paused .i-pause{display:none;}' +
+      '.bk-tag{margin-left:-10px;padding:9px 16px 9px 20px;border-radius:0 999px 999px 0;' +
+      'background:#0a0a0a;color:#f0f0f0;border:1px solid #b89149;border-left:0;' +
+      'font:600 13px/1 var(--serif,Georgia,serif);letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;' +
+      'box-shadow:0 6px 16px rgba(0,0,0,0.35);position:relative;z-index:-1;}' +
+      '.bk-music:hover .bk-tag,.bk-music:focus-visible .bk-tag{background:#1a1a1a;}' +
+      '.bk-music:focus-visible{outline:none;}' +
+      '.bk-music:focus-visible .bk-disc{box-shadow:0 0 0 2px #b89149,0 0 0 5px #f0f0f0;}' +
+      '@keyframes bk-spin{to{transform:rotate(360deg);}}' +
+      '@media (prefers-reduced-motion:reduce){.bk-spin{animation:none;}}';
     document.head.appendChild(style);
 
     btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'bk-music';
-    btn.setAttribute('aria-label', 'Toggle music');
+    btn.className = 'bk-music paused';
     btn.innerHTML =
-      '<svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/>' +
-      '<path d="M18.5 6.5a7 7 0 0 1 0 11"/></svg>' +
-      '<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>';
+      '<span class="bk-disc" aria-hidden="true"><span class="bk-spin"></span>' +
+      '<span class="bk-label">' +
+      '<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>' +
+      '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>' +
+      '</span></span><span class="bk-tag"></span>';
+    tag = btn.querySelector('.bk-tag');
     btn.addEventListener('click', function () {
       if (audio.paused) { write(ON_KEY, '1'); play(false); }
       else { audio.pause(); write(ON_KEY, '0'); reflect(); }
     });
+    audio.addEventListener('play', reflect);
+    audio.addEventListener('pause', reflect);
     document.body.appendChild(btn);
     reflect();
   }
@@ -131,9 +151,10 @@
   function reflect() {
     if (!btn) return;
     var on = !audio.paused;
-    btn.classList.toggle('muted', !on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.title = on ? 'Pause music' : 'Play music';
+    btn.classList.toggle('playing', on);
+    btn.classList.toggle('paused', !on);
+    tag.textContent = on ? 'Pause music' : 'Play music';
+    btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
     // Show the control once music is in play. The root path check is kept
     // for safety even though "/" now redirects to /home.
     var isStart = location.pathname === '/' || location.pathname === '/index.html';
