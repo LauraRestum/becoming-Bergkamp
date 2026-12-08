@@ -1482,6 +1482,11 @@
     font-family: var(--sans); font-size: 11px; letter-spacing: 0.22em; line-height: 1.9;
     text-transform: uppercase; color: var(--gold-deep);
   }
+  .travel-card .drive a {
+    color: inherit; text-decoration: none;
+    border-bottom: 0.5px solid var(--gold); padding-bottom: 1px;
+  }
+  .travel-card .drive a:hover, .travel-card .drive a:focus-visible { color: var(--ink); }
   .travel-card .code {
     font-family: var(--sans); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--gold-deep); display: block; margin-top: 14px;
