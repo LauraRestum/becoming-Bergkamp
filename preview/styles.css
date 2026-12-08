@@ -1508,6 +1508,22 @@
     border-bottom: 0.5px solid var(--gold); padding-bottom: 1px;
   }
   .travel-card .drive a:hover, .travel-card .drive a:focus-visible { color: var(--ink); }
+  /* a small map of each hotel's drives: gold to the church, green to Crestview */
+  .travel-card .route-map { margin: 6px -24px 14px; }
+  .travel-card .route-map img {
+    display: block; width: 100%; height: auto;
+    border: 0.5px solid var(--gold);
+  }
+  .travel-card .route-map figcaption {
+    margin-top: 8px;
+    font-family: var(--sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .travel-card .route-map .key {
+    display: inline-block; width: 18px; height: 3px; margin: 0 6px 3px 10px; vertical-align: middle;
+  }
+  .travel-card .route-map .key--church { background: #b89149; margin-left: 0; }
+  .travel-card .route-map .key--crest { background: #4a7a4e; }
   .travel-card .code {
     font-family: var(--sans); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--gold-deep); display: block; margin-top: 14px;
