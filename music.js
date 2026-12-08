@@ -1,10 +1,7 @@
 /* Ambient music for the wedding site.
    ------------------------------------------------------------------
-   Browsers refuse to play sound until the visitor has interacted with
-   the page, so we never "autoplay" in the literal sense · playback is
-   *started* from a gesture the guest already makes: the first tap or
-   click on any page.
-   To the guest it feels automatic; to the browser it's a blessed gesture.
+   Music never plays on its own. A record button sits in the corner of
+   every page, and the music starts only when a guest taps it.
 
    The site is multi-page (every nav link reloads), so this module also
    carries the music across pages: it remembers whether the music is on
@@ -25,8 +22,6 @@
   function read(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
   function write(key, val) { try { sessionStorage.setItem(key, val); } catch (e) {} }
 
-  // "started" once the guest has engaged the music at all (on OR muted).
-  function hasStarted() { return read(ON_KEY) !== null; }
   function wantsOn() { return read(ON_KEY) === '1'; }
 
   /* ----------------------------- audio ---------------------------- */
@@ -155,30 +150,15 @@
     btn.classList.toggle('paused', !on);
     tag.textContent = on ? 'Pause music' : 'Play music';
     btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
-    // Show the control once music is in play. The root path check is kept
-    // for safety even though "/" now redirects to /home.
-    var isStart = location.pathname === '/' || location.pathname === '/index.html';
-    if (hasStarted() || !isStart) btn.classList.add('show');
-  }
-
-  // With the save-the-date retired there is no envelope tap to start the
-  // music, so a brand-new guest's very first gesture on any page starts it.
-  // Once the guest has engaged at all (playing or muted) this stands down.
-  function startOnFirstGesture() {
-    if (hasStarted()) return;
-    var events = ['pointerdown', 'touchstart', 'keydown'];
-    function go() {
-      events.forEach(function (ev) { document.removeEventListener(ev, go, true); });
-      if (!hasStarted()) window.BKMusic.start();
-    }
-    events.forEach(function (ev) { document.addEventListener(ev, go, true); });
+    btn.classList.add('show');
   }
 
   /* --------------------------- lifecycle -------------------------- */
   function init() {
     buildToggle();
-    if (wantsOn()) play(true); // resume across a page navigation
-    else startOnFirstGesture(); // new guest: begin on their first tap
+    // Music never starts on its own. It plays only after a guest taps the
+    // record, then carries on across pages until they pause it.
+    if (wantsOn()) play(true);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -186,8 +166,8 @@
     init();
   }
 
-  // Public hook, called from a real user gesture (the first-tap starter
-  // above), which is what lets the sound actually begin.
+  // Public hook. Call only from a real tap, which is what lets the sound
+  // actually begin.
   window.BKMusic = {
     start: function () {
       if (read(ON_KEY) === '0') return; // guest muted on purpose; respect it
