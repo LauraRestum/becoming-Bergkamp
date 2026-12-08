@@ -1498,6 +1498,11 @@
   }
   /* a hotel address sits on its own line above the Book link */
   .travel-card .city.addr { display: block; }
+  .travel-card .drive {
+    display: block; margin: 4px 0 10px;
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.22em; line-height: 1.9;
+    text-transform: uppercase; color: var(--gold-deep);
+  }
   .travel-card .code {
     font-family: var(--sans); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--gold-deep); display: block; margin-top: 14px;
